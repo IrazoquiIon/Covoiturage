@@ -13,10 +13,13 @@ class Trajet extends Model
         'campus_depart_id', 
         'campus_arrivee_id'
     ];
+
+    // Relation vers la voiture utilisée pour ce trajet
     public function voiture()
     {
         return $this->belongsTo(Voiture::class);
     }
+
     // Relation vers le campus de départ
     public function campusDepart()
     {
@@ -28,6 +31,7 @@ class Trajet extends Model
     {
         return $this->belongsTo(Campus::class, 'campus_arrivee_id');
     }
+    
     // Relation avec les passagers utilisant le modèle pivot spécifique
     public function passagers()
     {
