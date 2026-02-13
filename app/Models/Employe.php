@@ -2,9 +2,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Employe extends Model
 {
+    use HasFactory;
+
     protected $fillable = ['nom', 'prenom', 'email'];
 
     // Un employé possède une ou plusieurs voitures
@@ -25,5 +28,11 @@ class Employe extends Model
         return $this->belongsToMany(Trajet::class, 'trajet_employe')
                     ->using(TrajetEmploye::class)
                     ->withPivot('date_inscription');
+    }
+
+    // Renvoie le nombre de voitures associées à cet employé
+    public function nombreVoitures()
+    {
+        return $this->voitures()->count();  
     }
 }
