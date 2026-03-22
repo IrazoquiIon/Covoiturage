@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -21,18 +22,40 @@ class Employe extends Model
     {
         return $this->belongsToMany(Campus::class, 'campus_employe');
     }
-	
+
     // Un employé peut être passager de plusieurs trajets via le modèle pivot
     public function trajets()
     {
         return $this->belongsToMany(Trajet::class, 'trajet_employe')
-                    ->using(TrajetEmploye::class)
-                    ->withPivot('date_inscription');
+            ->using(TrajetEmploye::class)
+            ->withPivot('date_inscription');
     }
 
-    // Renvoie le nombre de voitures associées à cet employé
-    public function nombreVoitures()
+    // Compte les voitures de l'employé
+    public function countVoitures(): int
     {
-        return $this->voitures()->count();  
+        return $this->voitures()->count();
+    }
+
+    // Vérifie si l'employé possède un véhicule d'un modèle donné (ex: "Ferrari")
+    public function checkModele(string $modele): bool
+    {
+        return $this->voitures()
+            ->where('modele', 'LIKE', '%' . $modele . '%')
+            ->exists();
+    }
+
+    // Retourne le statut de l'employé selon son nombre de voitures
+    public function getStatut(): string
+    {
+        $nb = $this->countVoitures();
+
+        if ($nb === 0) {
+            return 'Pas conducteur';
+        } elseif ($nb === 1) {
+            return 'Conducteur';
+        } else {
+            return 'Conducteur très actif';
+        }
     }
 }

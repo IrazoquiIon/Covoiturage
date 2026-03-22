@@ -15,10 +15,18 @@ class EmployeSeeder extends Seeder
      */
     public function run(): void
     {
-        // Créer 10 employé avec chacun entre 1 et 2 voitures associées
-        Employe::factory()
-            ->count(10)
-            ->has(Voiture::factory()->count(rand(0, 2)), 'voitures')
-            ->create();
+        // Crée 10 employés
+        $employes = Employe::factory()->count(100)->create();
+
+        // Pour chaque employé, on lui attribue 0, 1 ou 2 voitures aléatoirement
+        foreach ($employes as $employe) {
+            $nbVoitures = rand(0, 2);
+
+            if ($nbVoitures > 0) {
+                Voiture::factory()->count($nbVoitures)->create([
+                    'employe_id' => $employe->id,
+                ]);
+            }
+        }
     }
 }
