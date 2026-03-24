@@ -10,9 +10,13 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        //
-    })
+    ->withMiddleware(function ($middleware) {
+    $middleware->alias([
+        'employe.has.voiture' => \App\Http\Middleware\EmployeHasVoiture::class,
+        'employe.has.campus'  => \App\Http\Middleware\EmployeHasCampus::class,
+        'voiture.pas.bus'     => \App\Http\Middleware\VoiturePasBus::class,
+    ]);
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

@@ -40,7 +40,7 @@ class VoitureController extends Controller
         Voiture::create($request->only('modele', 'nb_places', 'employe_id'));
 
         return redirect()->route('voitures.index')
-                         ->with('success', 'Voiture créée avec succès.');
+            ->with('success', 'Voiture créée avec succès.');
     }
 
     // Affiche le formulaire de modification
@@ -65,7 +65,7 @@ class VoitureController extends Controller
         $voiture->update($request->only('modele', 'nb_places', 'employe_id'));
 
         return redirect()->route('voitures.show', $id)
-                         ->with('success', 'Voiture mise à jour.');
+            ->with('success', 'Voiture mise à jour.');
     }
 
     // Supprime une voiture
@@ -75,7 +75,7 @@ class VoitureController extends Controller
         $voiture->delete();
 
         return redirect()->route('voitures.index')
-                         ->with('success', 'Voiture supprimée.');
+            ->with('success', 'Voiture supprimée.');
     }
 
     // --- Fonctions bonus ---
@@ -85,8 +85,8 @@ class VoitureController extends Controller
     public function parCapacite($nb)
     {
         $voitures = Voiture::where('nb_places', '>=', $nb)
-                           ->with('employe')
-                           ->get();
+            ->with('employe')
+            ->get();
 
         return view('voitures.index', compact('voitures'));
     }
@@ -103,6 +103,12 @@ class VoitureController extends Controller
         $voiture->update(['employe_id' => $request->employe_id]);
 
         return redirect()->route('voitures.show', $id)
-                         ->with('success', 'Voiture transférée avec succès.');
+            ->with('success', 'Voiture transférée avec succès.');
+    }
+
+    public function createPourEmploye($id)
+    {
+        $employe = Employe::findOrFail($id);
+        return view('voitures.create', compact('employe'));
     }
 }

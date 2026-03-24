@@ -43,3 +43,7 @@
     @endif
 
 @endsection
+
+@if(session('bus_error'))
+    <p style="color: red; font-weight: bold;">{{ session('bus_error') }}</p>
+@endif
